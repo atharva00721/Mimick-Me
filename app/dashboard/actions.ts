@@ -91,7 +91,7 @@ export async function regeneratePortfolio() {
 
   const sectionCount = calculateSectionCount(
     (portfolio.content as { visibleSections?: unknown })?.visibleSections,
-    (portfolio.onboardingData as { sections?: unknown })?.sections
+    (portfolio.onboardingData as { sections?: Parameters<typeof calculateSectionCount>[1] })?.sections
   );
   const creditCost = Math.max(1, sectionCount);
 

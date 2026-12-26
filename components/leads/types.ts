@@ -1,3 +1,5 @@
+import type { LeadEnrichment } from "@/lib/ai/enrichment"
+
 export type LeadStatus = "new" | "contacted" | "closed"
 
 export type LeadConfidenceTier = "hot" | "warm" | "cold"
@@ -19,6 +21,6 @@ export interface LeadDetailData extends LeadListItemData {
   conversationSummary?: string | null
   timeline?: string | null
   meetingTime?: string | null
-  enrichment?: unknown | null
+  enrichment?: LeadEnrichment | null
 }
 

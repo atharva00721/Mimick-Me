@@ -1,4 +1,5 @@
 import { ModelMessage, generateText, tool } from "ai";
+import type { JSONValue } from "ai";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { agents } from "@/lib/schema";
@@ -275,7 +276,7 @@ async function requestReply(input: GenerateAgentReplyInput): Promise<{ text: str
       const usage = (result as { usage?: { totalTokens?: number; inputTokens?: number; outputTokens?: number } }).usage;
       totalTokens += usage?.totalTokens ?? ((usage?.inputTokens ?? 0) + (usage?.outputTokens ?? 0));
 
-      const toolCalls = (result as { toolCalls?: Array<{ toolCallId: string; toolName: string; args: unknown }> }).toolCalls;
+      const toolCalls = (result as { toolCalls?: Array<{ toolCallId: string; toolName: string; input: unknown }> }).toolCalls;
 
       if (toolCalls && toolCalls.length > 0) {
         if ((result as { response?: { messages?: ModelMessage[] } }).response?.messages) {
@@ -286,18 +287,18 @@ async function requestReply(input: GenerateAgentReplyInput): Promise<{ text: str
             type: 'tool-call' as const,
             toolCallId: tc.toolCallId,
             toolName: tc.toolName,
-            args: tc.args
+            input: tc.input
           }));
           messages.push({
             role: 'assistant',
             content: (result as { text?: string }).text ? [{ type: 'text', text: (result as { text?: string }).text! }, ...toolCallParts] : toolCallParts
           });
-          const toolResults = (result as { toolResults?: Array<{ toolCallId: string; toolName: string; result: unknown }> }).toolResults || [];
+          const toolResults = (result as { toolResults?: Array<{ toolCallId: string; toolName: string; output: unknown }> }).toolResults || [];
           const toolResultParts = toolResults.map((tr) => ({
             type: 'tool-result' as const,
             toolCallId: tr.toolCallId,
             toolName: tr.toolName,
-            result: tr.result !== undefined ? tr.result : "Success"
+            output: { type: 'json' as const, value: (tr.output ?? "Success") as JSONValue }
           }));
           messages.push({ role: 'tool', content: toolResultParts });
         }

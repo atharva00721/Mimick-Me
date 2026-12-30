@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 }
 
 const CONTACT_EMAIL = 'atharvaraj@gmail.com'
-const LAST_UPDATED = 'December 26, 2026'
+const LAST_UPDATED = 'December 30, 2026'
 
 const sections: { title: string; body?: string; items?: string[] }[] = [
     {
@@ -53,7 +53,7 @@ const sections: { title: string; body?: string; items?: string[] }[] = [
             'Intended use: viewing account, board and Pin performance, and creating, organizing and updating boards and Pins.',
             'OAuth credentials: the app secret is kept in a local configuration file. The authorization tool sends it only to Pinterest, and displays the resulting access and refresh tokens on the operator\u2019s computer. They are not sent to browsers or saved in the Mimick.me database.',
             'Retention: the Mimick.me database does not currently store Pinterest data or tokens. Credentials kept locally by the operator remain until the operator deletes them or they expire or are revoked.',
-            'Third parties: the authorization tool exchanges data only with Pinterest. Pinterest data is not sold, used for advertising, or sent to our AI model providers.',
+            'Third parties: the authorization tool exchanges data only with Pinterest. If the operator asks an AI assistant to summarize analytics for their own account, that data is processed by the assistant\u2019s AI model provider. Pinterest data is not sold or used for advertising, and the hosted service does not send it to AI model providers.',
             'Deletion: you can revoke access in your Pinterest account settings, and email us to have any Pinterest data or credentials we hold deleted.',
         ],
     },
